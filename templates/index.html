@@ -13,14 +13,13 @@
     nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
     nav a { color: white; text-decoration: none; font-weight: 600; }
     .logo { height: 72px; width: 72px; object-fit: contain; object-position: center; border-radius: 50%; background: transparent; padding: 0; margin-right: 0.5rem; display: block; }
-    .hero { position: relative; min-height: 70vh; display: grid; align-items: center; padding: 4rem 2rem; gap: 2rem; color: white;
-      background-image: linear-gradient(180deg, rgba(6,64,30,0.88) 0%, rgba(12,122,61,0.60) 45%, rgba(4,58,33,0.45) 100%), url('{{ url_for('static', filename='img/home-bg.jpg') }}');
+    .hero { position: relative; min-height: 75vh; display: grid; align-items: center; padding: 4rem 2rem; gap: 2rem; color: white;
+      background-image: linear-gradient(180deg, rgba(6,64,30,0.82) 0%, rgba(12,122,61,0.56) 45%, rgba(4,58,33,0.42) 100%), url('{{ url_for('static', filename='img/hero-bg.png') }}');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       background-blend-mode: multiply;
-      filter: saturate(1.06) contrast(1.02);
-      box-shadow: inset 0 120px 140px rgba(2,30,16,0.25);
+      box-shadow: inset 0 80px 100px rgba(2,30,16,0.18);
     }
     .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04)); mix-blend-mode: overlay; }
     .hero-content { max-width: 720px; }
@@ -188,6 +187,7 @@
     <img src="{{ url_for('static', filename='img/gbfarmlogo.png') }}" alt="Gb FARM LTD" class="logo">
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#sustainability">Sustainability</a></li>
       <li><a href="#market-dashboard">Market</a></li>
       <li><a href="#pepper-types">Peppers</a></li>
       <li><a href="#fertilizers">Fertilizers</a></li>
@@ -199,10 +199,10 @@
 <section class="hero">
   <div class="hero-content">
     <h1>Live Pepper & Fertilizer Market Dashboard</h1>
-    <p>Track market-style price movements, live tickers, and commodity information for peppers and fertilizers in real time.</p>
+    <p>Track market-style price movements, sustainability signals, and eco-focused commodity trends for peppers and fertilizers in real time.</p>
     <div class="hero-buttons">
-      <a href="#market-dashboard" class="button-primary">Open Dashboard</a>
-      <a href="#latest-news" class="button-secondary">View News</a>
+      <a href="#sustainability" class="button-primary">Sustainability Score</a>
+      <a href="#market-dashboard" class="button-secondary">Open Dashboard</a>
     </div>
   </div>
 </section>
@@ -261,6 +261,17 @@
   <p>Gb FARM LTD is a sustainable pepper farming and agro-services company based in Bayelsa, Nigeria. We combine traditional farming with modern data tools to improve yield, reduce waste, and support climate-smart agriculture.</p>
 </section>
 
+<section id="sustainability" class="container card">
+  <div class="section-heading"><h2>Green Coding & Sustainability</h2></div>
+  <p>Our dashboard is built for sustainable operations: efficient page rendering, mobile-first design, and eco-friendly data delivery. We use streamlined code and responsive visuals to reduce energy use and create a faster, greener experience.</p>
+  <ul>
+    <li>Optimized for low-bandwidth on mobile and rural networks.</li>
+    <li>Green color palette reinforces sustainable branding.</li>
+    <li>Lightweight animations and efficient polling reduce CPU load.</li>
+    <li>Adaptive layout prevents unnecessary resource-heavy rendering.</li>
+  </ul>
+</section>
+
 <section id="pepper-types" class="container card">
   <div class="section-heading"><h2>Pepper Types</h2></div>
   <div id="peppers-list">Loading pepper types…</div>
@@ -273,12 +284,13 @@
 
 <section id="latest-news" class="container card">
   <div class="section-heading"><h2>Latest News</h2></div>
+  <p class="widget-note">Sustainability news is filtered through our market data engine to highlight clean-farming trends and eco-friendly supply chain news.</p>
   <ul id="news-list" class="news-list"><li>Loading news…</li></ul>
 </section>
 
 <section id="live-weather" class="container card">
   <div class="section-heading"><h2>Live Weather</h2></div>
-  <p class="widget-note">Use the weather widget below or configure <code>OPENWEATHER_API_KEY</code> to enable API-driven weather data.</p>
+  <p class="widget-note">This weather widget helps farmers plan irrigation efficiently and reduce waste by showing real-time climate conditions.</p>
   <a class="weatherwidget-io" href="https://forecast7.com/en/4d875d90/bayelsa/" data-label_1="BAYELSA" data-label_2="WEATHER" data-theme="original">BAYELSA WEATHER</a>
   <script>
     !function(d,s,id){
