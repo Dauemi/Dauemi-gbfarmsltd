@@ -1,0 +1,20 @@
+{
+  "last_updated": "2026-06-24T00:00:00Z",
+  "products": [
+    {"name": "NPK 20-10-10", "unit": "bag (50kg)", "price": 25000, "currency": "NGN"},
+    {"name": "Urea (46% N)", "unit": "bag (50kg)", "price": 22000, "currency": "NGN"},
+    {"name": "Ammonium Sulfate", "unit": "bag (50kg)", "price": 21000, "currency": "NGN"}
+  ],
+  "history": {
+    "NPK 20-10-10": [
+      {"date": "2026-06-01", "price": 24000},
+      {"date": "2026-06-10", "price": 24500},
+      {"date": "2026-06-20", "price": 25000}
+    ],
+    "Urea (46% N)": [
+      {"date": "2026-06-01", "price": 21000},
+      {"date": "2026-06-10", "price": 21500},
+      {"date": "2026-06-20", "price": 22000}
+    ]
+  }
+}

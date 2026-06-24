@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gb FARM LTD – Smart Pepper Market Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body { font-family: Inter, Arial, sans-serif; background: linear-gradient(135deg, #f0fef9 0%, #e8f7f0 100%); color: #15202b; }
+    header { background: #0c7a3d; padding: 1rem 2rem; color: white; position: sticky; top: 0; z-index: 10; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; }
+    .logo { height: 72px; width: 72px; object-fit: contain; object-position: center; border-radius: 50%; background: transparent; padding: 0; margin-right: 0.5rem; display: block; }
+    .hero { position: relative; min-height: 70vh; display: grid; align-items: center; padding: 4rem 2rem; gap: 2rem; color: white;
+      background-image: linear-gradient(180deg, rgba(6,64,30,0.88) 0%, rgba(12,122,61,0.60) 45%, rgba(4,58,33,0.45) 100%), url('{{ url_for('static', filename='img/home-bg.jpg') }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: multiply;
+      filter: saturate(1.06) contrast(1.02);
+      box-shadow: inset 0 120px 140px rgba(2,30,16,0.25);
+    }
+    .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04)); mix-blend-mode: overlay; }
+    .hero-content { max-width: 720px; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; line-height: 1.05; }
+    .hero p { max-width: 42rem; font-size: 1.05rem; color: #eef4f1; margin-bottom: 1.5rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.5rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .button-primary { background: #f8fffb; color: #0c7a3d; }
+    .button-secondary { background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.24); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .section-heading h2 { font-size: 1.8rem; }
+    .card { background: linear-gradient(135deg, #f8fffb 0%, #f0fdf4 100%); border-radius: 20px; box-shadow: 0 25px 80px rgba(15, 23, 42, 0.08); padding: 1.6rem; }
+    .ticker-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 1rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .ticker-card { min-width: 220px; border-radius: 18px; background: linear-gradient(180deg, #16202b, #0c7a3d); color: white; padding: 1rem 1.2rem; }
+    .ticker-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+    .ticker-symbol { font-weight: 700; letter-spacing: 0.08em; }
+    .ticker-price { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .ticker-change { font-weight: 700; }
+    .ticker-positive { color: #8ce99a; }
+    .ticker-negative { color: #ff8b92; }
+    .dashboard-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+    .market-list { display: grid; gap: 1rem; }
+    .market-item { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 1rem; border-radius: 16px; border: 1px solid #d2e6d3; background: linear-gradient(135deg, #f8fffb 0%, #f0fdf4 100%); }
+    .market-item strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+    .market-item small { color: #64748b; }
+    .market-item .price { font-size: 1.1rem; font-weight: 700; }
+    .market-item .chip { padding: 0.4rem 0.75rem; border-radius: 999px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.02em; }
+    .chip-commodity { background: rgba(12,122,61,0.12); color: #0c7a3d; }
+    .chip-fertilizer { background: rgba(2,98,58,0.12); color: #064c2f; }
+    .chatbox { display: flex; flex-direction: column; gap: 1rem; min-height: 380px; }
+    .chat-log { display: grid; gap: 0.85rem; max-height: 410px; overflow-y: auto; padding-right: 0.25rem; }
+    .chat-bubble { max-width: 100%; padding: 1rem 1.1rem; border-radius: 18px; line-height: 1.5; }
+    .assistant { align-self: flex-start; background: #f0fdf4; color: #064e3b; }
+    .user { align-self: flex-end; background: #0c7a3d; color: white; }
+    .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; }
+    .chat-form input { width: 100%; }
+    .chat-form button { min-width: 120px; }
+    .pulse-animate { animation: marketPulse 1.2s ease-out; }
+    @keyframes marketPulse { 0% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); } 50% { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 40px rgba(12,122,61,0.18); } 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); } }
+    .map-section { padding: 0; overflow: hidden; }
+    .map-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: stretch; }
+    .map-frame { min-height: 500px; width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 80px rgba(15, 23, 42, 0.12); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+    .map-overlay { display: flex; flex-direction: column; gap: 1rem; justify-content: space-between; padding: 1.6rem; background: linear-gradient(180deg, #f8fffb 0%, #eef9f4 100%); border-radius: 24px; box-shadow: 0 25px 80px rgba(12,122,61,0.12); border: 1px solid #d2e6d3; }
+    .map-overlay h3 { margin-bottom: 0.75rem; }
+    .map-highlight { display: grid; gap: 1rem; }
+    .map-ticker { display: grid; gap: 1rem; }
+    .map-ticker-card { padding: 1rem 1.1rem; border-radius: 18px; background: linear-gradient(135deg, #f8fffb 0%, #f0fdf4 100%); border: 1px solid #d2e6d3; box-shadow: 0 18px 45px rgba(12,122,61,0.08); }
+    .map-ticker-card strong { display: block; margin-bottom: 0.35rem; }
+    .map-ticker-card small { display: inline-flex; padding: 0.35rem 0.6rem; background: rgba(12,122,61,0.08); border-radius: 999px; color: #0c7a3d; }
+    .grid-two { display: grid; gap: 1.5rem; grid-template-columns: 1fr 1fr; }
+    .news-list { list-style: none; display: grid; gap: 1rem; }
+    .news-list li { padding: 1rem; border-radius: 16px; background: linear-gradient(135deg, #f8fffb 0%, #f0fdf4 100%); border: 1px solid #d2e6d3; }
+    .news-list a { color: #0c7a3d; text-decoration: none; font-weight: 600; }
+    .contact-grid { display: grid; gap: 2rem; grid-template-columns: minmax(280px, 1fr) minmax(300px, 1fr); }
+    input, textarea { width: 100%; padding: 0.95rem 1rem; border: 1px solid #c4dcc8; border-radius: 14px; background: #f5fbf8; }
+    button { background: #0c7a3d; color: white; padding: 0.95rem 1.4rem; border: none; border-radius: 14px; cursor: pointer; font-weight: 700; }
+    footer { text-align: center; padding: 2rem 1rem; color: #667085; }
+    .badge { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.5rem 0.75rem; background: rgba(12,122,61,0.08); color: #0c7a3d; font-weight: 700; }
+    .widget-note { color: #334155; font-size: 0.95rem; }
+    
+    /* Tablet & below: 768px */
+    @media (max-width: 768px) {
+      header { padding: 0.75rem 1rem; }
+      nav { gap: 0.5rem; }
+      nav ul { gap: 1rem; }
+      .logo { height: 56px; width: 56px; }
+      .hero { min-height: 50vh; padding: 2.5rem 1.5rem; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+      .hero p { font-size: 0.95rem; }
+      .hero-buttons { flex-direction: column; }
+      .button-primary, .button-secondary { width: 100%; }
+      .container { padding: 1.5rem 1rem 2rem; }
+      .section-heading { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .section-heading h2 { font-size: 1.4rem; }
+      .dashboard-grid, .grid-two { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-grid { grid-template-columns: 1fr; }
+      .map-frame { min-height: 380px; }
+      .card { padding: 1.2rem; }
+      .ticker-row { grid-auto-columns: minmax(180px, 1fr); }
+      .ticker-card { min-width: 180px; padding: 0.8rem 1rem; font-size: 0.9rem; }
+      .market-item { padding: 0.8rem; gap: 0.5rem; }
+      .market-item strong { font-size: 0.9rem; }
+      .chatbox { min-height: 320px; }
+      .chat-log { max-height: 350px; }
+      input, textarea { padding: 0.8rem; font-size: 16px; }
+      button { padding: 0.8rem 1rem; font-size: 0.9rem; }
+    }
+    
+    /* Mobile: 480px - 768px */
+    @media (max-width: 480px) {
+      header { padding: 0.5rem 0.75rem; }
+      nav { gap: 0.25rem; flex-direction: column; align-items: flex-start; }
+      nav ul { gap: 0.75rem; flex-direction: column; width: 100%; }
+      nav a { font-size: 0.9rem; }
+      .logo { height: 48px; width: 48px; margin-right: 0.25rem; }
+      .hero { min-height: 45vh; padding: 2rem 1rem; gap: 1.5rem; }
+      .hero h1 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+      .hero p { font-size: 0.85rem; max-width: 100%; }
+      .hero-buttons { flex-direction: column; width: 100%; }
+      .button-primary, .button-secondary { width: 100%; padding: 0.8rem 1rem; font-size: 0.9rem; }
+      .container { padding: 1rem 0.75rem 1.5rem; max-width: 100%; }
+      .section-heading { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .section-heading h2 { font-size: 1.2rem; }
+      .section-heading h3 { font-size: 1rem; }
+      .card { padding: 1rem; border-radius: 16px; }
+      .ticker-row { grid-auto-columns: minmax(160px, 1fr); gap: 0.75rem; }
+      .ticker-card { min-width: 160px; padding: 0.75rem; font-size: 0.85rem; border-radius: 14px; }
+      .ticker-symbol { font-size: 0.8rem; }
+      .ticker-price { font-size: 1.2rem; }
+      .ticker-change { font-size: 0.75rem; }
+      .market-item { padding: 0.7rem; grid-template-columns: auto 1fr; gap: 0.4rem; }
+      .market-item strong { font-size: 0.85rem; }
+      .market-item small { font-size: 0.75rem; }
+      .market-item .price { font-size: 0.95rem; }
+      .market-item .chip { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+      .chatbox { min-height: 280px; gap: 0.75rem; }
+      .chat-log { max-height: 300px; gap: 0.6rem; }
+      .chat-bubble { padding: 0.8rem; font-size: 0.9rem; border-radius: 14px; }
+      .chat-form { grid-template-columns: 1fr auto; gap: 0.5rem; }
+      .chat-form button { min-width: 100px; padding: 0.7rem 0.8rem; font-size: 0.85rem; }
+      input, textarea { padding: 0.7rem 0.8rem; font-size: 16px; border-radius: 10px; }
+      button { padding: 0.7rem 1rem; font-size: 0.85rem; border-radius: 10px; }
+      .map-grid { gap: 1rem; }
+      .map-frame { min-height: 300px; border-radius: 16px; }
+      .map-overlay { padding: 1rem; border-radius: 16px; gap: 0.75rem; }
+      .map-ticker-card { padding: 0.8rem; font-size: 0.85rem; }
+      .map-ticker-card strong { font-size: 0.9rem; }
+      .map-ticker-card small { font-size: 0.75rem; }
+      .grid-two { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .news-list li { padding: 0.8rem; font-size: 0.9rem; }
+      .badge { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
+      footer { padding: 1.5rem 0.75rem; font-size: 0.85rem; }
+    }
+    
+    /* Extra small mobile: < 380px */
+    @media (max-width: 380px) {
+      .hero h1 { font-size: 1.3rem; }
+      .hero p { font-size: 0.8rem; }
+      .section-heading h2 { font-size: 1.1rem; }
+      .ticker-card { min-width: 140px; }
+      .container { padding: 0.75rem 0.5rem 1rem; }
+      nav ul { gap: 0.5rem; }
+    }
+    
+    /* Laptop & large screens: > 1024px */
+    @media (min-width: 1024px) {
+      .container { max-width: 1200px; padding: 3rem 2rem; }
+      .hero { min-height: 75vh; padding: 5rem 4rem; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero p { font-size: 1.1rem; }
+      .section-heading h2 { font-size: 2rem; }
+      .ticker-row { grid-auto-columns: minmax(240px, 1fr); }
+      .ticker-card { min-width: 240px; padding: 1.2rem; }
+      .card { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <img src="{{ url_for('static', filename='img/gbfarmlogo.png') }}" alt="Gb FARM LTD" class="logo">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#market-dashboard">Market</a></li>
+      <li><a href="#pepper-types">Peppers</a></li>
+      <li><a href="#fertilizers">Fertilizers</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Live Pepper & Fertilizer Market Dashboard</h1>
+    <p>Track market-style price movements, live tickers, and commodity information for peppers and fertilizers in real time.</p>
+    <div class="hero-buttons">
+      <a href="#market-dashboard" class="button-primary">Open Dashboard</a>
+      <a href="#latest-news" class="button-secondary">View News</a>
+    </div>
+  </div>
+</section>
+
+<section id="market-dashboard" class="container">
+  <div class="section-heading">
+    <h2>Market Pulse</h2>
+    <span class="badge">Real-time agro commodity pricing</span>
+  </div>
+
+  <div id="market-ticker" class="ticker-row">Loading market tickers…</div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="section-heading"><h2>Top Movers</h2><small id="market-updated">Updating live</small></div>
+      <div id="market-cards" class="market-list"></div>
+    </div>
+    <div class="card">
+      <div class="section-heading"><h2>Agro Assistant</h2></div>
+      <div id="chatbox" class="chatbox">
+        <div id="chat-log" class="chat-log">
+          <div class="chat-bubble assistant">Hello! Ask me about fertilizer prices, pepper types, or market trends.</div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask about fertilizer or peppers..." autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="business-map" class="container map-section">
+  <div class="map-grid">
+    <div class="map-frame">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Gb+FARM+LTD+Bayelsa+Nigeria&output=embed"></iframe>
+    </div>
+    <div class="map-overlay">
+      <div>
+        <div class="section-heading"><h2>Gb FARM LTD Google Business</h2><span class="badge">Verified location</span></div>
+        <p>See our real business location and market pulse together. This panel shows top agro commodities overlaid with our Google Business map for a more professional company dashboard.</p>
+      </div>
+      <div class="map-highlight">
+        <div class="section-heading"><h3>Live business market pulse</h3></div>
+        <div id="map-market-summary" class="map-ticker">Loading live highlights…</div>
+      </div>
+      <div>
+        <small>Market data refreshes automatically to show updated fertilizer and pepper movements next to the business location.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="container card">
+  <div class="section-heading"><h2>About Gb FARM LTD</h2></div>
+  <p>Gb FARM LTD is a sustainable pepper farming and agro-services company based in Bayelsa, Nigeria. We combine traditional farming with modern data tools to improve yield, reduce waste, and support climate-smart agriculture.</p>
+</section>
+
+<section id="pepper-types" class="container card">
+  <div class="section-heading"><h2>Pepper Types</h2></div>
+  <div id="peppers-list">Loading pepper types…</div>
+</section>
+
+<section id="fertilizers" class="container card">
+  <div class="section-heading"><h2>Fertilizer Prices</h2></div>
+  <div id="fertilizers-list">Loading current prices…</div>
+</section>
+
+<section id="latest-news" class="container card">
+  <div class="section-heading"><h2>Latest News</h2></div>
+  <ul id="news-list" class="news-list"><li>Loading news…</li></ul>
+</section>
+
+<section id="live-weather" class="container card">
+  <div class="section-heading"><h2>Live Weather</h2></div>
+  <p class="widget-note">Use the weather widget below or configure <code>OPENWEATHER_API_KEY</code> to enable API-driven weather data.</p>
+  <a class="weatherwidget-io" href="https://forecast7.com/en/4d875d90/bayelsa/" data-label_1="BAYELSA" data-label_2="WEATHER" data-theme="original">BAYELSA WEATHER</a>
+  <script>
+    !function(d,s,id){
+      var js,fjs=d.getElementsByTagName(s)[0];
+      if(!d.getElementById(id)){
+        js=d.createElement(s);
+        js.id=id;
+        js.src='https://weatherwidget.io/js/widget.min.js';
+        fjs.parentNode.insertBefore(js,fjs);
+      }
+    }(document,'script','weatherwidget-io-js');
+  </script>
+</section>
+
+<section id="contact" class="container card">
+  <div class="section-heading"><h2>Contact Us</h2></div>
+  {% if get_flashed_messages() %}
+  <div class="flash-messages">
+    {% for msg in get_flashed_messages() %}
+      <div class="flash-message">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="contact-grid">
+    <div>
+      <p>Email: info@gbfarmltd.com</p>
+      <p>Location: Bayelsa State, Nigeria</p>
+      <p>Business: Pepper farming, fertilizer markets, and commodity intelligence.</p>
+    </div>
+    <form action="{{ url_for('submit_contact') }}" method="post">
+      <input name="name" type="text" placeholder="Your Name" required>
+      <input name="email" type="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; {{ year }} Gb FARM LTD</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

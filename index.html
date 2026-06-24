@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gb FARM LTD – Smart Pepper Farming</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f2f2f2; }
+
+    header {
+      background: #0b7a3b;
+      padding: 1rem;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+
+    .logo {
+      height: 60px;
+      background: white;
+      border-radius: 50%;
+      padding: 3px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url('pepper-bg.jpg') center/cover no-repeat;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: .7rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #0b7a3b;
+      color: white;
+      padding: .7rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; gap: 1rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <img src="gbfarmlogo.png" alt="Logo" class="logo">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Smart Pepper Farming</h1>
+  <p>Gb FARM LTD – Bayelsa, Nigeria</p>
+</section>
+
+<section id="about" class="container">
+  <h2>About Gb FARM LTD</h2>
+  <p>
+    Gb FARM LTD is a sustainable pepper farming and agro‑services company based in Bayelsa, Nigeria.
+    We combine traditional farming with modern data tools to improve yield, reduce waste, and support
+    climate‑smart agriculture.
+  </p>
+</section>
+
+<section id="dashboard" class="container">
+  <h2>Farm Dashboard</h2>
+  <p>Live weather for Bayelsa:</p>
+
+  <a class="weatherwidget-io"
+     href="https://forecast7.com/en/4d875d90/bayelsa/"
+     data-label_1="BAYELSA"
+     data-label_2="WEATHER"
+     data-theme="original">
+     BAYELSA WEATHER
+  </a>
+
+  <script>
+    !function(d,s,id){
+      var js,fjs=d.getElementsByTagName(s)[0];
+      if(!d.getElementById(id)){
+        js=d.createElement(s);
+        js.id=id;
+        js.src='https://weatherwidget.io/js/widget.min.js';
+        fjs.parentNode.insertBefore(js,fjs);
+      }
+    }(document,'script','weatherwidget-io-js');
+  </script>
+</section>
+
+<section id="contact" class="container">
+  <h2>Contact Us</h2>
+
+  <div class="contact-grid">
+    <div>
+      <p>Email: info@gbfarmltd.com</p>
+      <p>Location: Bayelsa State, Nigeria</p>
+    </div>
+
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> Gb FARM LTD</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
