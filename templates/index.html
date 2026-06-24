@@ -6,6 +6,7 @@
   <title>Gb FARM LTD – Smart Pepper Market Dashboard</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { min-height: 100%; }
     body { font-family: Inter, Arial, sans-serif; background: linear-gradient(135deg, #f0fef9 0%, #e8f7f0 100%); color: #15202b; }
     header { background: #0c7a3d; padding: 1rem 2rem; color: white; position: sticky; top: 0; z-index: 10; }
@@ -20,13 +21,22 @@
       background-repeat: no-repeat;
       background-blend-mode: multiply;
       box-shadow: inset 0 80px 100px rgba(2,30,16,0.18);
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
+    .hero:hover { transform: translateY(-1px); }
     .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04)); mix-blend-mode: overlay; }
     .hero-content { max-width: 720px; }
     .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; line-height: 1.05; }
     .hero p { max-width: 42rem; font-size: 1.05rem; color: #eef4f1; margin-bottom: 1.5rem; }
+    .hero-note { margin-top: 1rem; color: rgba(255,255,255,0.9); font-size: 1rem; line-height: 1.7; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+    .feature-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 1.25rem; box-shadow: 0 20px 40px rgba(0,0,0,0.08); backdrop-filter: blur(8px); }
+    .feature-card strong { display: block; font-size: 1rem; margin-bottom: 0.5rem; }
+    .feature-card p { color: rgba(255,255,255,0.92); line-height: 1.6; font-size: 0.95rem; }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.5rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .hero-buttons a { min-width: 160px; text-align: center; }
+    .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.5rem; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .button-primary:hover, .button-secondary:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(0,0,0,0.14); }
     .button-primary { background: #f8fffb; color: #0c7a3d; }
     .button-secondary { background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.24); }
     .container { max-width: 1180px; margin: 0 auto; padding: 2rem 2rem 3rem; }
@@ -81,6 +91,7 @@
     footer { text-align: center; padding: 2rem 1rem; color: #667085; }
     .badge { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.5rem 0.75rem; background: rgba(12,122,61,0.08); color: #0c7a3d; font-weight: 700; }
     .widget-note { color: #334155; font-size: 0.95rem; }
+    .hero-buttons { align-items: center; }
     
     /* Tablet & below: 768px */
     @media (max-width: 768px) {
@@ -88,11 +99,13 @@
       nav { gap: 0.5rem; }
       nav ul { gap: 1rem; }
       .logo { height: 56px; width: 56px; }
-      .hero { min-height: 50vh; padding: 2.5rem 1.5rem; }
+      .hero { min-height: 55vh; padding: 2.5rem 1.5rem; }
       .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
       .hero p { font-size: 0.95rem; }
-      .hero-buttons { flex-direction: column; }
+      .hero-buttons { flex-direction: column; align-items: stretch; }
       .button-primary, .button-secondary { width: 100%; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero .hero-note { margin-top: 1rem; }
       .container { padding: 1.5rem 1rem 2rem; }
       .section-heading { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .section-heading h2 { font-size: 1.4rem; }
@@ -198,11 +211,18 @@
 
 <section class="hero">
   <div class="hero-content">
+    <span class="badge">Mobile-first • Fast • Customer-focused</span>
     <h1>Live Pepper & Fertilizer Market Dashboard</h1>
-    <p>Track market-style price movements, sustainability signals, and eco-focused commodity trends for peppers and fertilizers in real time.</p>
+    <p>Track market-style price movements, sustainability signals, and easy customer insights for peppers and fertilizers in real time.</p>
     <div class="hero-buttons">
       <a href="#sustainability" class="button-primary">Sustainability Score</a>
       <a href="#market-dashboard" class="button-secondary">Open Dashboard</a>
+    </div>
+    <p class="hero-note">Designed to load quickly, highlight customer value, and make buying decisions simple on any phone.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><strong>Quick actions</strong> Jump straight to market status, news, or support with large tap-friendly buttons.</div>
+      <div class="feature-card"><strong>Smart guidance</strong> Clear labels and concise messaging help customers understand price and quality fast.</div>
+      <div class="feature-card"><strong>Mobile-ready</strong> Responsive layout and readable text keep the app smooth and engaging on small screens.</div>
     </div>
   </div>
 </section>
